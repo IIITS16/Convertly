@@ -133,7 +133,7 @@ OPERATIONS: tuple[OperationSpec, ...] = (
         min_files=1,
         max_files=10,
         limit_kind="image",
-        enabled=False,  # Enabled in Phase 6 after Pillow engine & tests pass
+        enabled=True,
         options=_COMMON_IMAGE_OPTIONS,
     ),
     OperationSpec(
@@ -150,7 +150,7 @@ OPERATIONS: tuple[OperationSpec, ...] = (
         min_files=1,
         max_files=10,
         limit_kind="image",
-        enabled=False,
+        enabled=True,
         options=_COMMON_IMAGE_OPTIONS,
     ),
     OperationSpec(
@@ -170,7 +170,7 @@ OPERATIONS: tuple[OperationSpec, ...] = (
         min_files=1,
         max_files=10,
         limit_kind="image",
-        enabled=False,
+        enabled=True,
         options=(
             OptionSpecSchema(
                 name="target_kb",
@@ -209,7 +209,7 @@ OPERATIONS: tuple[OperationSpec, ...] = (
         min_files=1,
         max_files=1,
         limit_kind="image",
-        enabled=False,
+        enabled=True,
         options=(
             OptionSpecSchema(
                 name="preset_id",

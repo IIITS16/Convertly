@@ -62,15 +62,15 @@ Status legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending | `[~]` Deferred P
 - [x] Implement `POST /api/v1/jobs`, `POST /api/v1/jobs/batch`, `GET /api/v1/batches/{id}`, `GET /api/v1/jobs/{id}`, `GET /api/v1/jobs/{id}/download`, `DELETE /api/v1/jobs/{id}` with idempotency keys
 - [x] Implement isolated per-attempt temp directory creation/cleanup, sanitized child-process env, resource limits, and timeouts
 - [x] Implement orphan/crash recovery, Celery Beat cleanup scheduler, and transient-only retry policy
-- [ ] Execute mandatory live Docker worker-kill integration test against real worker container (verified alongside Phase 6 Image engine)
+- [x] Execute mandatory live Docker worker-kill integration test against real worker container (`SIGKILL` mid-flight recovery verified with 1 output, zero duplicates)
 
 ## Phase 6 — V1 Image Studio (End-to-End)
-- [ ] Implement Pillow image engine (`JPEG`, `PNG`, `WebP` decode/encode, decompression-bomb pixel limits, EXIF orientation)
-- [ ] Implement resize (dimensions/percentage), quality slider, transparency preservation/compositing, metadata strip/preserve toggle
-- [ ] Implement **target-size compression** (iterative quality/scale search toward target KB with honest unreachable reporting)
-- [ ] Implement photo & signature presets (editable dimensions & target KB)
-- [ ] Implement batch image processing with per-item partial failure reporting
-- [ ] Create deterministic legal image test fixtures and verify every advertised format pair, transparency, oversized dimensions, and malformed inputs
+- [x] Implement Pillow image engine (`JPEG`, `PNG`, `WebP` decode/encode, decompression-bomb pixel limits, EXIF orientation)
+- [x] Implement resize (dimensions/percentage), quality slider, transparency preservation/compositing, metadata strip/preserve toggle
+- [x] Implement **target-size compression** (iterative quality/scale search toward target KB with honest unreachable reporting)
+- [x] Implement photo & signature presets (editable dimensions & target KB)
+- [x] Implement batch image processing with per-item partial failure reporting
+- [x] Create deterministic legal image test fixtures and verify every advertised format pair, transparency, oversized dimensions, and malformed inputs
 
 ## Phase 7 — V1 PDF Studio (Merge, Split/Extract, Images-to-PDF)
 - [ ] Implement `pypdf` PDF validation (encryption detection, page-count cap, malformed PDF rejection; no password bypass)

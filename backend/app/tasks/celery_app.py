@@ -23,6 +23,7 @@ celery_app.conf.update(
     worker_prefetch_multiplier=1,
     task_soft_time_limit=JOB_TIMEOUT_SECONDS,
     task_time_limit=JOB_TIMEOUT_SECONDS + 15,
+    broker_transport_options={"visibility_timeout": JOB_TIMEOUT_SECONDS + 30},
     task_serializer="json",
     result_serializer="json",
     accept_content=["json"],

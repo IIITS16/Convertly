@@ -73,5 +73,5 @@ This log records all major architectural, security, dependency, and scope decisi
 ## ADR-010: Polling First & Celery Late-Ack Idempotency
 - **Status:** Accepted (Section 24.8 & 24.9)
 - **Context:** SSE adds connection/proxy complexity before UX needs are measured; late acknowledgement in Celery can redeliver tasks after worker death.
-- **Decision:** Start with exponential-backoff HTTP polling on `GET /api/v1/jobs/{id}` using honest stage labels (`VALIDATING`, `PROCESSING`, `FINALIZING`). Configure Celery with `task_acks_late=True`, `task_reject_on_worker_lost=True`, and `worker_prefetch_multiplier=1`, backed by an idempotent DB state machine and attempt-scoped storage keys.
+- **Decision:** Start with exponential-backoff HTTP polling on `GET /api/v1/jobs/{id}` using honest stage labels (`VALIDATING`, `PROCESSING`, `FINALIZING`). Configure Celery with `task_acks_late=True`, `task_reject_on_worker_lost=True`, `worker_prefetch_multiplier=1`, and `broker_transport_options={"visibility_timeout": JOB_TIMEOUT_SECONDS + 30}` (150s default instead of Kombu's 3600s default, paired with `recover_orphaned_jobs` for dead containers), backed by an idempotent DB state machine and attempt-scoped storage keys.
 - **Consequences:** Safe recovery under worker crashes without exposing partial outputs or duplicate completions.
