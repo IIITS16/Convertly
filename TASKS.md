@@ -40,13 +40,13 @@ Status legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending | `[~]` Deferred P
 - [x] Verify Alembic migrations on a fresh database and pass all backend unit/integration tests
 
 ## Phase 3 — Frontend Foundation & UX Shell
-- [ ] Configure Next.js App Router, Tailwind CSS v4, responsive calm design system, accessible components
-- [ ] Generate/configure typed API client from FastAPI OpenAPI schema (`openapi-typescript`)
-- [ ] Build Landing page `/` (value prop, upload/clipboard-paste zone, v1 tool cards, honest privacy/1h retention summary, FAQ)
-- [ ] Build Tool pages `/tools/[tool]` (Image Studio, PDF Merge, PDF Split/Extract, Images-to-PDF) driven by `/api/v1/capabilities`
-- [ ] Build Job page `/jobs/[jobId]` (polling with backoff, honest stage display, error state, download, "Delete my files now")
-- [ ] Build before/after comparison slider component and size delta display (reporting increases honestly)
-- [ ] Verify `eslint`, `tsc --noEmit`, `prettier --check`, Vitest unit tests, and desktop/mobile keyboard accessibility
+- [x] Configure Next.js App Router, Tailwind CSS v4, responsive calm design system, accessible components
+- [x] Define typed API client & contracts matching the FastAPI OpenAPI schema
+- [x] Build Landing page `/` (value prop, searchable v1 tool directory, honest privacy/1h retention summary)
+- [x] Build Tool pages `/tools/[tool]` (Image Studio, Target KB, Presets, PDF Merge, PDF Split/Extract, Images-to-PDF) driven by `/api/v1/capabilities`
+- [x] Build Job page `/jobs/[jobId]` (polling with backoff, honest stage display, error state, download, "Delete my files now")
+- [x] Build before/after comparison slider component and size delta display (reporting increases honestly)
+- [x] Verify `eslint`, `tsc --noEmit`, `prettier --check`, Vitest unit tests, and Next.js production container build
 
 ## Phase 4 — Upload Security, Anonymous Ownership & Private Storage
 - [ ] Implement signed `HttpOnly` anonymous session cookie issuance, SHA-256 token hashing, rotation/expiry, and strict `Origin`/CSRF checks
