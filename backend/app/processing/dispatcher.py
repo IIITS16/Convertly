@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from app.processing.base import ProcessingEngine
 from app.processing.images.engine import PillowImageEngine
+from app.processing.pdf.engine import V1PdfEngine
 
-_ENGINES: list[ProcessingEngine] = [PillowImageEngine()]
+_ENGINES: list[ProcessingEngine] = [PillowImageEngine(), V1PdfEngine()]
 
 
 def register_engine(engine: ProcessingEngine) -> None:

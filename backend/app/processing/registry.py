@@ -244,7 +244,7 @@ OPERATIONS: tuple[OperationSpec, ...] = (
         min_files=2,
         max_files=10,
         limit_kind="pdf",
-        enabled=False,  # Enabled in Phase 7 after pypdf engine & tests pass
+        enabled=True,
         options=(),
     ),
     OperationSpec(
@@ -261,7 +261,7 @@ OPERATIONS: tuple[OperationSpec, ...] = (
         min_files=1,
         max_files=1,
         limit_kind="pdf",
-        enabled=False,
+        enabled=True,
         options=(
             OptionSpecSchema(
                 name="page_range",
@@ -286,7 +286,7 @@ OPERATIONS: tuple[OperationSpec, ...] = (
         min_files=1,
         max_files=10,
         limit_kind="image",
-        enabled=False,
+        enabled=True,
         options=(),
     ),
 )

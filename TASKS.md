@@ -73,11 +73,11 @@ Status legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending | `[~]` Deferred P
 - [x] Create deterministic legal image test fixtures and verify every advertised format pair, transparency, oversized dimensions, and malformed inputs
 
 ## Phase 7 — V1 PDF Studio (Merge, Split/Extract, Images-to-PDF)
-- [ ] Implement `pypdf` PDF validation (encryption detection, page-count cap, malformed PDF rejection; no password bypass)
-- [ ] Implement PDF merge (ordered input validation, page count verification)
-- [ ] Implement PDF split / page-range extraction
-- [ ] Implement Images-to-PDF (`Pillow` + `pypdf` validation)
-- [ ] Create deterministic PDF fixtures and verify page count, ordering, readability, encrypted/malformed rejections
+- [x] Implement `pypdf` PDF validation (encryption detection, page-count cap, malformed PDF rejection; no password bypass)
+- [x] Implement PDF merge (ordered input validation, page count verification)
+- [x] Implement PDF split / page-range extraction
+- [x] Implement Images-to-PDF (`Pillow` + `pypdf` validation)
+- [x] Create deterministic PDF fixtures and verify page count, ordering, readability, encrypted/malformed rejections
 
 ## Phase 11 — Security Verification & Hardening
 - [ ] Complete `docs/SECURITY.md` checklist and audit headers, CORS, CSRF, rate limits, quotas, log redaction, and worker isolation
