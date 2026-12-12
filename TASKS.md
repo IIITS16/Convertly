@@ -49,20 +49,20 @@ Status legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending | `[~]` Deferred P
 - [x] Verify `eslint`, `tsc --noEmit`, `prettier --check`, Vitest unit tests, and Next.js production container build
 
 ## Phase 4 — Upload Security, Anonymous Ownership & Private Storage
-- [ ] Implement signed `HttpOnly` anonymous session cookie issuance, SHA-256 token hashing, rotation/expiry, and strict `Origin`/CSRF checks
-- [ ] Implement `StorageBackend` interface and SeaweedFS S3 adapter (`backend/app/storage/`) with private bucket bootstrap
-- [ ] Implement `POST /api/v1/uploads` & `GET /api/v1/uploads/{id}` with cheap-only checks (size caps, magic-byte header allowlist, sanitized display name, server-generated storage key, SHA-256)
-- [ ] Evaluate and implement short-lived presigned SeaweedFS upload flow (or bounded streaming upload with verified metadata)
-- [ ] Implement per-IP & per-session rate limiting (`slowapi` / Redis) and quotas
-- [ ] Implement immediate verified **"Delete my files now"** endpoint (`DELETE /api/v1/jobs/{id}` / session wipe) and periodic cleanup sweeper
-- [ ] Verify upload security tests (malformed headers, spoofed extensions, path traversal, oversized files, cross-session 403/404 isolation)
+- [x] Implement signed `HttpOnly` anonymous session cookie issuance, SHA-256 token hashing, rotation/expiry, and strict `Origin`/CSRF checks
+- [x] Implement `StorageBackend` interface and SeaweedFS S3 adapter (`backend/app/storage/`) with private bucket bootstrap
+- [x] Implement `POST /api/v1/uploads`, `GET /api/v1/uploads/{id}`, and `GET /api/v1/uploads/{id}/preview` with cheap-only checks (size caps, magic-byte header allowlist, sanitized display name, server-generated storage key, SHA-256)
+- [x] Implement bounded streaming upload with verified metadata (no PIL/pypdf imported in API upload inspector)
+- [x] Implement per-IP & per-session rate limiting (`slowapi` / Valkey) and quotas
+- [x] Implement immediate verified **"Delete my files now"** endpoint (`DELETE /api/v1/session/files`) and periodic cleanup sweeper
+- [x] Verify upload security tests (malformed headers, spoofed extensions, path traversal, oversized files, cross-session 401/403 isolation)
 
 ## Phase 5 — Job Queue, Celery Reliability & Worker Isolation
-- [ ] Configure Celery `5.7.0` with `task_acks_late=True`, `task_reject_on_worker_lost=True`, `worker_prefetch_multiplier=1`
-- [ ] Implement `POST /api/v1/jobs`, `GET /api/v1/jobs/{id}`, `GET /api/v1/jobs/{id}/download`, `DELETE /api/v1/jobs/{id}` with idempotency keys
-- [ ] Implement isolated per-attempt temp directory creation/cleanup, sanitized child-process env, resource limits, and timeouts
-- [ ] Implement orphan/crash recovery and transient-only retry policy
-- [ ] Execute mandatory worker-kill integration test: kill worker mid-job, verify safe redelivery or terminal failure with zero partial/duplicate outputs
+- [x] Configure Celery `5.7.0` with `task_acks_late=True`, `task_reject_on_worker_lost=True`, `worker_prefetch_multiplier=1`
+- [x] Implement `POST /api/v1/jobs`, `POST /api/v1/jobs/batch`, `GET /api/v1/batches/{id}`, `GET /api/v1/jobs/{id}`, `GET /api/v1/jobs/{id}/download`, `DELETE /api/v1/jobs/{id}` with idempotency keys
+- [x] Implement isolated per-attempt temp directory creation/cleanup, sanitized child-process env, resource limits, and timeouts
+- [x] Implement orphan/crash recovery, Celery Beat cleanup scheduler, and transient-only retry policy
+- [ ] Execute mandatory live Docker worker-kill integration test against real worker container (verified alongside Phase 6 Image engine)
 
 ## Phase 6 — V1 Image Studio (End-to-End)
 - [ ] Implement Pillow image engine (`JPEG`, `PNG`, `WebP` decode/encode, decompression-bomb pixel limits, EXIF orientation)
