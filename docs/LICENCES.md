@@ -51,10 +51,15 @@
 | --- | --- | --- | --- |
 | `next` | `16.5.1` | `MIT` | Runtime |
 | `react` / `react-dom` | `19.3.1` | `MIT` | Runtime |
+| `three` | `0.187.0` | `MIT` | Runtime (WebGL 3D engine) |
+| `@react-three/fiber` | `9.8.2` | `MIT` | Runtime (React 19 Three.js renderer) |
+| `@react-three/drei` | `10.7.9` | `MIT` | Runtime (Three.js camera/helpers) |
+| `motion` | `15.0.2` | `MIT` | Runtime (chosen over GSAP proprietary licence) |
 | `lucide-react` | `1.91.0` | `ISC` | Runtime |
 | `zod` | `4.6.7` | `MIT` | Runtime |
 | `tailwindcss` / `@tailwindcss/postcss` | `4.3.5` | `MIT` | Build / Dev |
 | `typescript` | `5.9.3` | `Apache-2.0` | Build / Dev |
+| `@types/three` | `0.187.0` | `MIT` | Build / Dev |
 | `eslint` / `eslint-config-next` | `9.39.5` / `16.5.1` | `MIT` | Dev |
 | `prettier` | `3.10.2` | `MIT` | Dev |
 | `openapi-typescript` | `7.13.0` | `MIT` | Dev |

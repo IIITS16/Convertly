@@ -61,80 +61,80 @@ export function ResultPanel({ job, onDeleted }: ResultPanelProps) {
   return (
     <section
       aria-label="Conversion result"
-      className="ff-card space-y-5 rounded-xl border border-[var(--ff-border)] bg-[var(--ff-surface)] p-5"
+      className="ff-card ff-wireframe-panel space-y-5 rounded-2xl p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-[var(--ff-success)]">
+          <div className="flex items-center gap-2 text-emerald-400">
             <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-            <h2 className="text-lg font-semibold text-[var(--ff-text)]">Output Ready</h2>
+            <h2 className="text-lg font-semibold text-white">Output Ready</h2>
           </div>
-          <p className="text-sm text-[var(--ff-text-muted)]">
-            Source: <span className="font-medium text-[var(--ff-text)]">{job.input_filename}</span>{" "}
-            ({job.input_format.toUpperCase()} &rarr; {job.output_format.toUpperCase()})
+          <p className="text-sm text-zinc-400">
+            Source: <span className="font-medium text-white">{job.input_filename}</span> (
+            {job.input_format.toUpperCase()} &rarr; {job.output_format.toUpperCase()})
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <a
             href={getJobDownloadUrl(job.id)}
             download={output.filename}
-            className="ff-control inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--ff-accent)] px-4 py-2 text-sm font-semibold text-[var(--ff-accent-text)] hover:bg-[var(--ff-accent-hover)]"
+            className="ff-control inline-flex min-h-11 items-center gap-2 rounded-full border border-cyan-400/75 bg-cyan-400/15 px-5 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:border-cyan-300 hover:bg-cyan-400/25"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <Download className="h-4 w-4 text-cyan-300" aria-hidden="true" />
             <span>Download {job.output_format.toUpperCase()}</span>
           </a>
           <button
             type="button"
             onClick={handleDelete}
             disabled={deleting}
-            className="ff-control inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--ff-border)] px-3.5 py-2 text-sm font-medium text-[var(--ff-text)] hover:bg-[var(--ff-surface-muted)] disabled:opacity-60"
+            className="ff-control inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-zinc-200 hover:border-red-400/60 hover:text-white disabled:opacity-50"
           >
-            <Trash2 className="h-4 w-4 text-[var(--ff-danger)]" aria-hidden="true" />
+            <Trash2 className="h-4 w-4 text-red-400" aria-hidden="true" />
             <span>{deleting ? "Deleting..." : "Delete"}</span>
           </button>
         </div>
       </div>
 
       {deleteMsg ? (
-        <p role="status" className="text-sm text-[var(--ff-text-muted)]">
+        <p role="status" className="text-sm text-zinc-300">
           {deleteMsg}
         </p>
       ) : null}
 
-      <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[var(--ff-surface-muted)] p-4 text-sm sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-black/50 p-4 text-sm sm:grid-cols-4">
         <div>
-          <dt className="text-xs text-[var(--ff-text-muted)]">Original Size</dt>
-          <dd className="font-semibold text-[var(--ff-text)]">{formatBytes(baselineBytes)}</dd>
+          <dt className="text-xs text-zinc-400">Original Size</dt>
+          <dd className="font-mono font-semibold text-white">{formatBytes(baselineBytes)}</dd>
         </div>
         <div>
-          <dt className="text-xs text-[var(--ff-text-muted)]">Output Size</dt>
-          <dd className="font-semibold text-[var(--ff-text)]">{formatBytes(output.size_bytes)}</dd>
+          <dt className="text-xs text-zinc-400">Output Size</dt>
+          <dd className="font-mono font-semibold text-white">{formatBytes(output.size_bytes)}</dd>
         </div>
         <div>
-          <dt className="text-xs text-[var(--ff-text-muted)]">Size Comparison</dt>
+          <dt className="text-xs text-zinc-400">Size Comparison</dt>
           <dd
-            className={`font-semibold ${
+            className={`font-mono font-semibold ${
               delta.direction === "smaller"
-                ? "text-[var(--ff-success)]"
+                ? "text-emerald-400"
                 : delta.direction === "larger"
-                  ? "text-[var(--ff-warning)]"
-                  : "text-[var(--ff-text)]"
+                  ? "text-amber-300"
+                  : "text-white"
             }`}
           >
             {delta.label}
           </dd>
         </div>
         <div>
-          <dt className="text-xs text-[var(--ff-text-muted)]">Processing Time</dt>
-          <dd className="font-semibold text-[var(--ff-text)]">
+          <dt className="text-xs text-zinc-400">Processing Time</dt>
+          <dd className="font-mono font-semibold text-white">
             {formatDuration(job.processing_duration_ms)}
           </dd>
         </div>
       </dl>
 
       {(outputWidth && outputHeight) || pageCount ? (
-        <p className="text-xs text-[var(--ff-text-muted)]">
+        <p className="font-mono text-xs text-zinc-400">
           Output details: {output.filename}
           {outputWidth && outputHeight
             ? ` · ${String(outputWidth)}×${String(outputHeight)} px`
@@ -146,12 +146,9 @@ export function ResultPanel({ job, onDeleted }: ResultPanelProps) {
       {targetReached === false && targetKb ? (
         <div
           role="note"
-          className="flex items-start gap-2 rounded-lg border border-[var(--ff-warning)] bg-[var(--ff-surface-muted)] p-3 text-sm text-[var(--ff-text)]"
+          className="flex items-start gap-2.5 rounded-xl border border-amber-400/50 bg-amber-950/25 p-3.5 text-sm text-amber-100"
         >
-          <AlertTriangle
-            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ff-warning)]"
-            aria-hidden="true"
-          />
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
           <span>
             Target of {String(targetKb)} KB could not be met without exceeding minimum readable
             bounds; delivered smallest valid output ({formatBytes(output.size_bytes)}).

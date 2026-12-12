@@ -4,28 +4,87 @@ import { expect, test } from "@playwright/test";
 
 const FIXTURES_DIR = path.resolve(__dirname, "../../../backend/tests/fixtures");
 
-test.describe("FileForge V1 End-to-End", () => {
-  test("landing page search, responsive layout, and keyboard focus work without fake tools", async ({
+test.describe("FileForge 3D WebGL & V1 SaaS End-to-End", () => {
+  test("3D hero, scroll storytelling sections, navigation, search, tablet & mobile layouts work with zero console errors", async ({
     page,
   }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+
     await page.goto("/");
+
+    // Top minimal floating navigation
+    const header = page.getByRole("banner");
+    await expect(header.getByRole("link", { name: "FILEFORGE" })).toBeVisible();
+    await expect(header.getByRole("link", { name: "Image Studio" })).toBeVisible();
+    await expect(header.getByRole("link", { name: "PDF Studio" })).toBeVisible();
+    await expect(header.getByRole("link", { name: "Security" })).toBeVisible();
+
+    // Lower-left hero headline and right CTAs
+    await expect(page.getByRole("heading", { name: /Your Files\.\s*Reimagined\./i })).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /Honest, fast image optimization/i }),
+      page.getByText(/CONVERT\s+\/\s+COMPRESS\s+\/\s+OPTIMIZE\s+\/\s+PROTECT/i),
+    ).toBeVisible();
+    await expect(
+      page.getByText("One powerful workspace for everything your files need."),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /Explore FileForge/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Start Processing/i })).toBeVisible();
+
+    // Verify real WebGL canvas mounts cleanly (or fallback on non-GL environments) and Pause 3D works
+    const canvasCount = await page.locator("canvas").count();
+    if (canvasCount > 0) {
+      await expect(page.locator("canvas").first()).toBeVisible();
+      const pauseBtn = page.getByRole("button", { name: /Pause 3D/i });
+      if (await pauseBtn.isVisible()) {
+        await pauseBtn.click();
+        await expect(page.getByRole("button", { name: /Play 3D/i })).toBeVisible();
+        await page.getByRole("button", { name: /Play 3D/i }).click();
+      }
+    }
+
+    // All 5 scroll storytelling chapters present and legible
+    await expect(
+      page.getByRole("heading", { name: /Every Image\.\s*Perfectly Optimized\./i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Documents,\s*Under Control\./i }),
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Your Files Stay Yours\./i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Ready to Transform Your Files\?/i }),
     ).toBeVisible();
 
-    // Deferred tools must not be present
+    // Deferred post-v1 tools remain absent
     await expect(page.getByText("DOCX to PDF")).toHaveCount(0);
 
-    // Search filter works
-    const search = page.getByPlaceholder("Search tools...");
+    // Real capability search inside #studios works
+    const studios = page.locator("#studios");
+    const search = studios.getByPlaceholder("Search tools...");
     await search.fill("Target-Size");
-    await expect(page.getByRole("link", { name: /Target-Size Image Compressor/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Merge PDFs/i })).toHaveCount(0);
+    await expect(
+      studios.getByRole("link", { name: /Target-Size Image Compressor/i }),
+    ).toBeVisible();
+    await expect(studios.getByRole("link", { name: /Merge PDFs/i })).toHaveCount(0);
+    await search.fill("");
+    await expect(studios.getByRole("link", { name: /Merge PDFs/i })).toBeVisible();
+
+    // Tablet viewport layout check (no horizontal overflow)
+    await page.setViewportSize({ width: 768, height: 1024 });
+    const tabletOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(tabletOverflow).toBe(false);
 
     // Mobile viewport check
     await page.setViewportSize({ width: 390, height: 844 });
-    await search.fill("");
     await expect(page.getByRole("button", { name: /Delete my files now/i })).toBeVisible();
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(mobileOverflow).toBe(false);
+
+    expect(errors).toEqual([]);
   });
 
   test("Image Studio converts PNG -> WebP, shows comparison slider, downloads valid WebP, and verifies deletion", async ({
@@ -47,12 +106,10 @@ test.describe("FileForge V1 End-to-End", () => {
       timeout: 30_000,
     });
 
-    // Comparison slider renders and moves
     const slider = page.getByLabel("Before / After Comparison Split");
     await expect(slider).toBeVisible();
     await slider.fill("75");
 
-    // Download actual file and verify WebP RIFF/WEBP magic signature
     const downloadPromise = page.waitForEvent("download");
     await page.getByRole("link", { name: /Download WEBP/i }).click();
     const download = await downloadPromise;
@@ -63,7 +120,6 @@ test.describe("FileForge V1 End-to-End", () => {
     expect(bytes.subarray(0, 4).toString("ascii")).toBe("RIFF");
     expect(bytes.subarray(8, 12).toString("ascii")).toBe("WEBP");
 
-    // Immediate verified deletion
     await page.getByRole("button", { name: /Delete my files now/i }).click();
     await expect(page.getByRole("status")).toContainText(/Verified deletion:/i);
   });

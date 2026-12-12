@@ -6,19 +6,19 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "FileForge — Private Image Optimization & PDF Tools",
+    default: "FileForge — Your Files. Reimagined.",
     template: "%s | FileForge",
   },
   description:
-    "Convert, compress, target-size optimize images, and merge or split PDFs with isolated workers and automatic file cleanup.",
+    "Interactive WebGL file optimization studio. Convert, compress, resize images and merge or split PDFs inside isolated zero-egress workers.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className="flex min-h-dvh flex-col">
+    <html lang="en" className="dark">
+      <body className="flex min-h-dvh flex-col bg-[#030306] text-[#f8fafc] antialiased selection:bg-[#38bdf8]/30 selection:text-white">
         <SiteHeader />
-        <main id="main-content" tabIndex={-1} className="flex-1">
+        <main id="main-content" tabIndex={-1} className="relative flex-1">
           {children}
         </main>
         <SiteFooter />

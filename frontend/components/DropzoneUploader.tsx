@@ -163,29 +163,29 @@ export function DropzoneUploader({
             void handleSelectedFiles(e.dataTransfer.files);
           }
         }}
-        className={`ff-card rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
-          dragging
-            ? "border-[var(--ff-accent)] bg-[var(--ff-surface-muted)]"
-            : "border-[var(--ff-border)] bg-[var(--ff-surface)]"
+        className={`ff-card ff-wireframe-panel rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
+          dragging ? "border-cyan-400 bg-cyan-950/20" : "border-white/20 hover:border-cyan-400/50"
         }`}
       >
-        <FileUp className="mx-auto mb-3 h-8 w-8 text-[var(--ff-accent)]" aria-hidden="true" />
-        <p className="text-base font-medium text-[var(--ff-text)]">
+        <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-500/10">
+          <FileUp className="h-6 w-6 text-cyan-300" aria-hidden="true" />
+        </div>
+        <p className="text-base font-medium text-white">
           Drag and drop {multiple ? "files" : "a file"} here
         </p>
-        <p id={hintId} className="mt-1 text-sm text-[var(--ff-text-muted)]">
+        <p id={hintId} className="mt-1 text-sm text-zinc-400">
           Supported: {supportedFormatsLabel} · Max {formatBytes(maxFileBytes)} per file
           {multiple ? ` · Up to ${maxFiles} files` : ""}
         </p>
 
         {supportsClipboardPaste ? (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[var(--ff-text-muted)]">
-            <ClipboardPaste className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Tip: press Ctrl+V / Cmd+V anywhere on this tool to paste an image</span>
+          <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-zinc-400">
+            <ClipboardPaste className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+            <span>Tip: press Ctrl+V / Cmd+V anywhere on this studio to paste an image</span>
           </p>
         ) : null}
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <input
             ref={inputRef}
             id={inputId}
@@ -205,7 +205,7 @@ export function DropzoneUploader({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploadingName !== null}
-            className="ff-control inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--ff-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--ff-accent-text)] hover:bg-[var(--ff-accent-hover)] disabled:opacity-60"
+            className="ff-control inline-flex min-h-11 items-center gap-2 rounded-full border border-cyan-400/70 bg-cyan-400/15 px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:border-cyan-300 hover:bg-cyan-400/25 disabled:opacity-50"
           >
             Choose {multiple ? "files" : "file"}
           </button>
@@ -215,16 +215,16 @@ export function DropzoneUploader({
       {uploadingName ? (
         <div
           aria-live="polite"
-          className="ff-card flex flex-col gap-2 rounded-lg border border-[var(--ff-border)] bg-[var(--ff-surface)] p-4"
+          className="ff-card ff-wireframe-panel flex flex-col gap-2 rounded-xl p-4"
         >
           <div className="flex items-center justify-between gap-2 text-sm">
-            <span className="truncate font-medium text-[var(--ff-text)]">
+            <span className="truncate font-medium text-white">
               Uploading {uploadingName} ({uploadPercent}%)
             </span>
             <button
               type="button"
               onClick={cancelUpload}
-              className="ff-control inline-flex min-h-9 items-center rounded border border-[var(--ff-border)] px-2.5 text-xs font-medium text-[var(--ff-danger)] hover:bg-[var(--ff-surface-muted)]"
+              className="ff-control inline-flex min-h-9 items-center rounded-full border border-white/20 px-3 text-xs font-medium text-red-300 hover:border-red-400/60 hover:bg-red-500/10"
             >
               Cancel upload
             </button>
@@ -241,7 +241,7 @@ export function DropzoneUploader({
       {error ? (
         <div
           role="alert"
-          className="rounded-lg border border-[var(--ff-danger)] bg-[var(--ff-surface)] p-3 text-sm text-[var(--ff-danger)]"
+          className="rounded-xl border border-red-400/60 bg-red-950/30 p-3.5 text-sm text-red-200"
         >
           {error}
         </div>
@@ -252,17 +252,15 @@ export function DropzoneUploader({
           {uploadedFiles.map((file, idx) => (
             <li
               key={file.id}
-              className="ff-card flex items-center justify-between gap-3 rounded-lg border border-[var(--ff-border)] bg-[var(--ff-surface)] px-4 py-2.5 text-sm"
+              className="ff-card ff-wireframe-panel flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm"
             >
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium text-[var(--ff-text)]">
-                  {file.original_filename}
-                </p>
-                <p className="text-xs text-[var(--ff-text-muted)]">
+                <p className="truncate font-medium text-white">{file.original_filename}</p>
+                <p className="font-mono text-xs text-cyan-300/90">
                   Detected: {file.extension.toUpperCase()} · {formatBytes(file.size_bytes)}
                 </p>
               </div>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 {allowReorder && uploadedFiles.length > 1 ? (
                   <>
                     <button
@@ -270,7 +268,7 @@ export function DropzoneUploader({
                       onClick={() => moveFile(idx, -1)}
                       disabled={idx === 0}
                       aria-label={`Move ${file.original_filename} up`}
-                      className="ff-control inline-flex min-h-9 min-w-9 items-center justify-center rounded border border-[var(--ff-border)] text-[var(--ff-text)] hover:bg-[var(--ff-surface-muted)] disabled:opacity-40"
+                      className="ff-control inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-white/20 text-zinc-200 hover:border-cyan-400 hover:text-white disabled:opacity-35"
                     >
                       <ArrowUp className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -279,7 +277,7 @@ export function DropzoneUploader({
                       onClick={() => moveFile(idx, 1)}
                       disabled={idx === uploadedFiles.length - 1}
                       aria-label={`Move ${file.original_filename} down`}
-                      className="ff-control inline-flex min-h-9 min-w-9 items-center justify-center rounded border border-[var(--ff-border)] text-[var(--ff-text)] hover:bg-[var(--ff-surface-muted)] disabled:opacity-40"
+                      className="ff-control inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-white/20 text-zinc-200 hover:border-cyan-400 hover:text-white disabled:opacity-35"
                     >
                       <ArrowDown className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -289,7 +287,7 @@ export function DropzoneUploader({
                   type="button"
                   onClick={() => removeFile(file.id)}
                   aria-label={`Remove ${file.original_filename}`}
-                  className="ff-control inline-flex min-h-9 min-w-9 items-center justify-center rounded border border-[var(--ff-border)] text-[var(--ff-text-muted)] hover:bg-[var(--ff-surface-muted)] hover:text-[var(--ff-danger)]"
+                  className="ff-control inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-white/20 text-zinc-400 hover:border-red-400/60 hover:text-red-300"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>

@@ -24,8 +24,8 @@ export function ComparisonSlider({
   const sliderId = useId();
 
   return (
-    <div className="ff-card space-y-3 rounded-xl border border-[var(--ff-border)] bg-[var(--ff-surface)] p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--ff-text-muted)]">
+    <div className="ff-card ff-wireframe-panel space-y-3 rounded-xl p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-zinc-300">
         <span>
           Before ({originalLabel}): {formatBytes(originalBytes)}
         </span>
@@ -34,7 +34,7 @@ export function ComparisonSlider({
         </span>
       </div>
 
-      <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-[var(--ff-border)] bg-[var(--ff-surface-muted)]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-white/15 bg-[#020308]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={processedUrl}
@@ -51,16 +51,16 @@ export function ComparisonSlider({
         <div
           aria-hidden="true"
           style={{ left: `${splitPercent}%` }}
-          className="pointer-events-none absolute inset-y-0 w-0.5 bg-[var(--ff-accent)]"
+          className="pointer-events-none absolute inset-y-0 w-0.5 bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]"
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between text-xs text-[var(--ff-text-muted)]">
-          <label htmlFor={sliderId} className="font-medium text-[var(--ff-text)]">
+        <div className="flex items-center justify-between text-xs text-zinc-400">
+          <label htmlFor={sliderId} className="font-medium text-zinc-100">
             Before / After Comparison Split
           </label>
-          <span>{splitPercent}% original</span>
+          <span className="font-mono text-cyan-300">{splitPercent}% original</span>
         </div>
         <input
           id={sliderId}
