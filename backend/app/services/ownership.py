@@ -23,8 +23,10 @@ def is_owner(resource: OwnedResource, owner: OwnerRef) -> bool:
     return resource.owner_type == owner.owner_type and resource.owner_id == owner.owner_id
 
 
-def require_ownership(resource: OwnedResource | None, owner: OwnerRef, resource_name: str) -> None:
-    """Reject missing or non-owned resources with 404/403 without leaking existence."""
+def require_ownership[TResource: OwnedResource](
+    resource: TResource | None, owner: OwnerRef, resource_name: str
+) -> TResource:
+    """Reject missing or non-owned resources with 404/403 and return narrowed entity."""
     if resource is None:
         raise AppError(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -37,3 +39,4 @@ def require_ownership(resource: OwnedResource | None, owner: OwnerRef, resource_
             error_code="FORBIDDEN",
             message=f"You do not have access to this {resource_name.lower()}.",
         )
+    return resource
