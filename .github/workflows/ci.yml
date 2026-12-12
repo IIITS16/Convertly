@@ -80,6 +80,9 @@ jobs:
       - name: Verify Node production dependency licences
         run: npm run licences:check
 
+      - name: Audit production Node dependencies
+        run: npm audit --omit=dev
+
   docker:
     name: Docker Compose Config & Build Check
     runs-on: ubuntu-latest
@@ -87,11 +90,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate Docker Compose when present (Phase 1+)
+      - name: Validate Docker Compose configs
         run: |
-          if [ -f docker-compose.yml ]; then
-            cp .env.example .env
-            docker compose config --quiet
-          else
-            echo "docker-compose.yml deferred to Phase 1; skipping compose validation in Phase 0."
-          fi
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose -f docker-compose.prod.yml --env-file .env.prod.example config --quiet

@@ -86,9 +86,9 @@ Status legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending | `[~]` Deferred P
 - [x] Re-verify cleanup sweeper and cross-session authorization isolation
 
 ## Phase 12 — Deployment Preparation (No Public Deploy Without Approval)
-- [ ] Prepare `docker-compose.prod.yml` / reverse proxy (`Caddy` or `Nginx`) TLS config
-- [ ] Document production PostgreSQL backup/restore, managed S3 config, secrets plan, monitoring, resource sizing, and rollback in `docs/OPERATIONS.md`
-- [ ] Final release checklist review (`MASTER_PLAN.md` Section 22)
+- [x] Prepare `docker-compose.prod.yml` / reverse proxy (`Caddy` TLS config in `infrastructure/docker/Caddyfile`, `.env.prod.example`)
+- [x] Document production PostgreSQL backup/restore, managed S3 config, secrets plan, monitoring, resource sizing, and rollback in `docs/OPERATIONS.md`
+- [x] Final release checklist review (`MASTER_PLAN.md` Section 22) — prepared locally; public deployment remains gated on explicit human approval
 
 ## Post-V1 Deferred Backlog
 - [~] Office document conversion (LibreOffice isolated worker: DOCX/PPTX/XLSX/TXT -> PDF)
