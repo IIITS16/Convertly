@@ -1,18 +1,38 @@
 # FileForge — API Contract Documentation
 
-> **Status:** Phase 0 Baseline. Full OpenAPI-backed schemas and examples will be generated and documented in **Phase 2** and updated through **Phase 7**.
+All API routes (outside health probes) are versioned under `/api/v1` and documented interactively in local dev at `/docs`.
 
-## Planned Endpoints (V1)
+## Error Envelope
+Every non-2xx API error returns a redacted JSON structure without filesystem paths or stack traces:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Human-readable safe summary.",
+    "request_id": "uuid-v4",
+    "details": {}
+  }
+}
+```
+
+## Implemented Endpoints (Phase 2)
+
+| Method | Path | Purpose | Status Codes |
+| --- | --- | --- | --- |
+| `GET` | `/health/live` | Process liveness probe | `200` |
+| `GET` | `/health/ready` | Checks PostgreSQL, Valkey, and SeaweedFS | `200`, `503` |
+| `GET` | `/api/v1/capabilities` | Registry-driven v1 operations, presets, retention, and limits | `200` |
+
+## Upcoming Endpoints (Phases 4–5)
 
 | Method | Path | Purpose | Phase |
 | --- | --- | --- | --- |
-| `GET` | `/health/live` | Process liveness probe | Phase 2 |
-| `GET` | `/health/ready` | Database, Redis, and SeaweedFS readiness probe | Phase 2 |
-| `GET` | `/api/v1/capabilities` | Registry-driven supported v1 formats, presets, and limits | Phase 2 |
-| `POST` | `/api/v1/uploads` | Bounded upload / presigned upload initiation (cheap checks only) | Phase 4 |
-| `GET` | `/api/v1/uploads/{id}` | Session-authorized file metadata | Phase 4 |
-| `POST` | `/api/v1/jobs` | Create conversion/compression job with idempotency support | Phase 5 |
+| `POST` | `/api/v1/uploads` | Bounded file upload (cheap size & magic-byte checks only) | Phase 4 |
+| `GET` | `/api/v1/uploads/{id}` | Session-authorized uploaded file metadata | Phase 4 |
+| `DELETE` | `/api/v1/session/files` | Immediate verified deletion of all session files & outputs | Phase 4 |
+| `POST` | `/api/v1/jobs` | Create job (idempotent via `Idempotency-Key`) | Phase 5 |
 | `GET` | `/api/v1/jobs/{id}` | Poll job status, honest stage, actual output sizes | Phase 5 |
+| `GET` | `/api/v1/jobs/{id}/preview` | Session-authorized output preview stream (images) | Phase 5/6 |
 | `GET` | `/api/v1/jobs/{id}/download` | Session-authorized output download | Phase 5 |
-| `DELETE` | `/api/v1/jobs/{id}` | Cancel/delete job and verify deletion of associated objects | Phase 4/5 |
-| `DELETE` | `/api/v1/session/files` | "Delete my files now" immediate verified purge for active session | Phase 4 |
+| `DELETE` | `/api/v1/jobs/{id}` | Cancel active job or delete job & its objects | Phase 5 |

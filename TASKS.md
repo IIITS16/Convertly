@@ -29,15 +29,15 @@ Status legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending | `[~]` Deferred P
 - [x] Verify `docker compose config`, `docker compose up --build -d`, all services healthy, frontend->API connectivity, and zero internet egress from worker container
 
 ## Phase 2 — Backend Foundation & Registry Skeleton
-- [ ] Implement `backend/app/core/config.py` (Pydantic Settings, separate upload/pixel/page limits, retention settings)
-- [ ] Implement `backend/app/core/logging.py` (structured JSON logging with secret/path redaction)
-- [ ] Implement PostgreSQL SQLAlchemy engine/session management & Alembic setup (`backend/migrations/`)
-- [ ] Implement core models: `anonymous_sessions`, `users` (nullable/placeholder for owner abstraction), `files`, `jobs`, `job_outputs`, `job_events`
-- [ ] Implement strict job state machine (`UPLOADING -> QUEUED -> VALIDATING -> PROCESSING -> FINALIZING -> COMPLETED | FAILED | CANCELLED | EXPIRED`)
-- [ ] Implement `OwnerRef` abstraction & `backend/app/processing/registry.py` capability registry
-- [ ] Implement FastAPI app factory, `/health/live`, `/health/ready`, `/api/v1/capabilities`, standardized error handlers
-- [ ] Document API contracts in `docs/API.md` and `docs/SUPPORTED_FORMATS.md`
-- [ ] Verify Alembic migrations on a fresh database and pass all backend unit/integration tests
+- [x] Implement `backend/app/core/config.py` (Pydantic Settings, separate upload/pixel/page limits, retention settings)
+- [x] Implement `backend/app/core/logging.py` (structured JSON logging with secret/path redaction)
+- [x] Implement PostgreSQL SQLAlchemy engine/session management & Alembic setup (`backend/migrations/`)
+- [x] Implement core models: `anonymous_sessions`, `users` (nullable/placeholder for owner abstraction), `files`, `batches`, `jobs`, `job_inputs`, `job_outputs`, `job_events`
+- [x] Implement strict job state machine (`UPLOADING -> QUEUED -> VALIDATING -> PROCESSING -> FINALIZING -> COMPLETED | FAILED | CANCELLED | EXPIRED`)
+- [x] Implement `OwnerRef` abstraction & `backend/app/processing/registry.py` capability registry
+- [x] Implement FastAPI app factory, `/health/live`, `/health/ready`, `/api/v1/capabilities`, standardized error handlers
+- [x] Document API contracts in `docs/API.md` and `docs/SUPPORTED_FORMATS.md`
+- [x] Verify Alembic migrations on a fresh database and pass all backend unit/integration tests
 
 ## Phase 3 — Frontend Foundation & UX Shell
 - [ ] Configure Next.js App Router, Tailwind CSS v4, responsive calm design system, accessible components
