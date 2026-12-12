@@ -1,0 +1,98 @@
+# FileForge — Implementation Tasks Checklist
+
+Status legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending | `[~]` Deferred Post-V1
+
+---
+
+## Phase 0 — Environment, Planning, Lockfiles, CI & Licence Inventory
+- [x] Inspect local OS, CPU, RAM, disk space, Git, Docker, Compose, Python, Node, npm, and `uv` availability
+- [x] Create `fileforge` repository directory layout (`frontend/`, `backend/`, `workers/`, `infrastructure/`, `docs/`, `.github/workflows/`)
+- [x] Save authoritative `MASTER_PLAN.md` in project root
+- [x] Verify current stable, mutually compatible PyPI, npm, and Docker image versions & peer dependencies
+- [x] Create `IMPLEMENTATION_PLAN.md`, `DECISIONS.md`, and `TASKS.md` aligned with Section 24 amendments
+- [x] Create `.env.example` (SeaweedFS S3 settings, separate upload limits, zero secrets) and `.gitignore`
+- [x] Create `README.md` with Windows PowerShell and Unix local workflow & prerequisites
+- [x] Create `backend/pyproject.toml` and generate cross-platform `backend/uv.lock`
+- [x] Create `frontend/package.json` and generate `frontend/package-lock.json`
+- [x] Create `docs/LICENCES.md` initial dependency & codec licence inventory
+- [x] Create `.github/workflows/ci.yml` (formatting, linting, type checking, unit tests, licence check, Docker Compose config check)
+- [x] Run Phase 0 local verification checks (`ruff`, `mypy`, `pytest`, `npm` lint/typecheck/unit test, licence check)
+- [x] Initialize clean Git repository and commit Phase 0 milestone (`chore: initialize project and engineering docs`)
+
+## Phase 1 — Docker Infrastructure & Network Isolation
+- [ ] Start Docker Desktop Linux engine on local workstation
+- [ ] Author `backend/Dockerfile`, `workers/Dockerfile` (non-root, sanitized), `workers/entrypoint.sh`, and `frontend/Dockerfile`
+- [ ] Author `docker-compose.yml` with PostgreSQL `17.12-alpine3.24`, Redis `8.6.10-alpine` (or Valkey if approved), SeaweedFS `4.57`, FastAPI API, Celery worker, Celery beat/sweeper, and Next.js frontend
+- [ ] Configure two Docker networks: `app_ingress` and `internal_backend` (`internal: true`)
+- [ ] Configure health checks, memory limits (`mem_limit`), persistent dev volumes, and no public Postgres/Redis ports
+- [ ] Document local SeaweedFS setup, S3 bucket provisioning, health check, and inspection in `docs/OPERATIONS.md`
+- [ ] Verify `docker compose config`, `docker compose up --build -d`, all services healthy, frontend->API connectivity, and zero internet egress from worker container
+
+## Phase 2 — Backend Foundation & Registry Skeleton
+- [ ] Implement `backend/app/core/config.py` (Pydantic Settings, separate upload/pixel/page limits, retention settings)
+- [ ] Implement `backend/app/core/logging.py` (structured JSON logging with secret/path redaction)
+- [ ] Implement PostgreSQL SQLAlchemy engine/session management & Alembic setup (`backend/migrations/`)
+- [ ] Implement core models: `anonymous_sessions`, `users` (nullable/placeholder for owner abstraction), `files`, `jobs`, `job_outputs`, `job_events`
+- [ ] Implement strict job state machine (`UPLOADING -> QUEUED -> VALIDATING -> PROCESSING -> FINALIZING -> COMPLETED | FAILED | CANCELLED | EXPIRED`)
+- [ ] Implement `OwnerRef` abstraction & `backend/app/processing/registry.py` capability registry
+- [ ] Implement FastAPI app factory, `/health/live`, `/health/ready`, `/api/v1/capabilities`, standardized error handlers
+- [ ] Document API contracts in `docs/API.md` and `docs/SUPPORTED_FORMATS.md`
+- [ ] Verify Alembic migrations on a fresh database and pass all backend unit/integration tests
+
+## Phase 3 — Frontend Foundation & UX Shell
+- [ ] Configure Next.js App Router, Tailwind CSS v4, responsive calm design system, accessible components
+- [ ] Generate/configure typed API client from FastAPI OpenAPI schema (`openapi-typescript`)
+- [ ] Build Landing page `/` (value prop, upload/clipboard-paste zone, v1 tool cards, honest privacy/1h retention summary, FAQ)
+- [ ] Build Tool pages `/tools/[tool]` (Image Studio, PDF Merge, PDF Split/Extract, Images-to-PDF) driven by `/api/v1/capabilities`
+- [ ] Build Job page `/jobs/[jobId]` (polling with backoff, honest stage display, error state, download, "Delete my files now")
+- [ ] Build before/after comparison slider component and size delta display (reporting increases honestly)
+- [ ] Verify `eslint`, `tsc --noEmit`, `prettier --check`, Vitest unit tests, and desktop/mobile keyboard accessibility
+
+## Phase 4 — Upload Security, Anonymous Ownership & Private Storage
+- [ ] Implement signed `HttpOnly` anonymous session cookie issuance, SHA-256 token hashing, rotation/expiry, and strict `Origin`/CSRF checks
+- [ ] Implement `StorageBackend` interface and SeaweedFS S3 adapter (`backend/app/storage/`) with private bucket bootstrap
+- [ ] Implement `POST /api/v1/uploads` & `GET /api/v1/uploads/{id}` with cheap-only checks (size caps, magic-byte header allowlist, sanitized display name, server-generated storage key, SHA-256)
+- [ ] Evaluate and implement short-lived presigned SeaweedFS upload flow (or bounded streaming upload with verified metadata)
+- [ ] Implement per-IP & per-session rate limiting (`slowapi` / Redis) and quotas
+- [ ] Implement immediate verified **"Delete my files now"** endpoint (`DELETE /api/v1/jobs/{id}` / session wipe) and periodic cleanup sweeper
+- [ ] Verify upload security tests (malformed headers, spoofed extensions, path traversal, oversized files, cross-session 403/404 isolation)
+
+## Phase 5 — Job Queue, Celery Reliability & Worker Isolation
+- [ ] Configure Celery `5.7.0` with `task_acks_late=True`, `task_reject_on_worker_lost=True`, `worker_prefetch_multiplier=1`
+- [ ] Implement `POST /api/v1/jobs`, `GET /api/v1/jobs/{id}`, `GET /api/v1/jobs/{id}/download`, `DELETE /api/v1/jobs/{id}` with idempotency keys
+- [ ] Implement isolated per-attempt temp directory creation/cleanup, sanitized child-process env, resource limits, and timeouts
+- [ ] Implement orphan/crash recovery and transient-only retry policy
+- [ ] Execute mandatory worker-kill integration test: kill worker mid-job, verify safe redelivery or terminal failure with zero partial/duplicate outputs
+
+## Phase 6 — V1 Image Studio (End-to-End)
+- [ ] Implement Pillow image engine (`JPEG`, `PNG`, `WebP` decode/encode, decompression-bomb pixel limits, EXIF orientation)
+- [ ] Implement resize (dimensions/percentage), quality slider, transparency preservation/compositing, metadata strip/preserve toggle
+- [ ] Implement **target-size compression** (iterative quality/scale search toward target KB with honest unreachable reporting)
+- [ ] Implement photo & signature presets (editable dimensions & target KB)
+- [ ] Implement batch image processing with per-item partial failure reporting
+- [ ] Create deterministic legal image test fixtures and verify every advertised format pair, transparency, oversized dimensions, and malformed inputs
+
+## Phase 7 — V1 PDF Studio (Merge, Split/Extract, Images-to-PDF)
+- [ ] Implement `pypdf` PDF validation (encryption detection, page-count cap, malformed PDF rejection; no password bypass)
+- [ ] Implement PDF merge (ordered input validation, page count verification)
+- [ ] Implement PDF split / page-range extraction
+- [ ] Implement Images-to-PDF (`Pillow` + `pypdf` validation)
+- [ ] Create deterministic PDF fixtures and verify page count, ordering, readability, encrypted/malformed rejections
+
+## Phase 11 — Security Verification & Hardening
+- [ ] Complete `docs/SECURITY.md` checklist and audit headers, CORS, CSRF, rate limits, quotas, log redaction, and worker isolation
+- [ ] Verify dependency vulnerability and licence inventory checks in CI (`pip-licenses`, `license-checker-rseidelsohn`)
+- [ ] Implement full Playwright E2E test suite (upload -> convert/compress -> poll -> comparison slider -> download -> verify real downloaded file -> verified deletion)
+- [ ] Re-verify cleanup sweeper and cross-session authorization isolation
+
+## Phase 12 — Deployment Preparation (No Public Deploy Without Approval)
+- [ ] Prepare `docker-compose.prod.yml` / reverse proxy (`Caddy` or `Nginx`) TLS config
+- [ ] Document production PostgreSQL backup/restore, managed S3 config, secrets plan, monitoring, resource sizing, and rollback in `docs/OPERATIONS.md`
+- [ ] Final release checklist review (`MASTER_PLAN.md` Section 22)
+
+## Post-V1 Deferred Backlog
+- [~] Office document conversion (LibreOffice isolated worker: DOCX/PPTX/XLSX/TXT -> PDF)
+- [~] Audio & Video conversion (FFmpeg + ffprobe profiles + codec licence review)
+- [~] PDF page rendering (`pypdfium2`), rotate, reorder, safe optimization
+- [~] User accounts, persistent dashboard `/dashboard`, settings `/settings`, batch ZIP archive downloads
+- [~] AVIF / HEIC-to-JPG after codec support and licensing review

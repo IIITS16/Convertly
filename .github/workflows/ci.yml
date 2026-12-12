@@ -1,0 +1,97 @@
+name: FileForge CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend:
+    name: Backend Lint, Typecheck, Tests & Licences
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.14"
+          enable-cache: true
+          cache-dependency-glob: "backend/uv.lock"
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Install locked dependencies
+        run: uv sync --locked --dev
+
+      - name: Check formatting with ruff
+        run: uv run ruff format --check .
+
+      - name: Lint with ruff
+        run: uv run ruff check .
+
+      - name: Typecheck with mypy
+        run: uv run mypy app tests
+
+      - name: Run pytest
+        run: uv run pytest
+
+      - name: Verify Python dependency licences
+        run: uv run python ../infrastructure/scripts/check_python_licences.py
+
+  frontend:
+    name: Frontend Lint, Format, Typecheck, Tests & Licences
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: "frontend/package-lock.json"
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Check formatting with Prettier
+        run: npm run format:check
+
+      - name: Lint with ESLint
+        run: npm run lint
+
+      - name: Typecheck with TypeScript
+        run: npm run typecheck
+
+      - name: Run Vitest unit tests
+        run: npm test
+
+      - name: Verify Node production dependency licences
+        run: npm run licences:check
+
+  docker:
+    name: Docker Compose Config & Build Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose when present (Phase 1+)
+        run: |
+          if [ -f docker-compose.yml ]; then
+            cp .env.example .env
+            docker compose config --quiet
+          else
+            echo "docker-compose.yml deferred to Phase 1; skipping compose validation in Phase 0."
+          fi
