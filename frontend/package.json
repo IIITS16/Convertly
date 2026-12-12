@@ -13,6 +13,7 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,css}\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "licences:check": "license-checker-rseidelsohn --production --excludePackages \"fileforge-frontend@0.1.0\" --onlyAllow \"MIT;ISC;Apache-2.0;BSD-2-Clause;BSD-3-Clause;0BSD;CC0-1.0;CC-BY-4.0;Unlicense;MPL-2.0;Python-2.0\" --summary"
   },
   "dependencies": {

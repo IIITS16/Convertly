@@ -80,10 +80,10 @@ Status legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending | `[~]` Deferred P
 - [x] Create deterministic PDF fixtures and verify page count, ordering, readability, encrypted/malformed rejections
 
 ## Phase 11 — Security Verification & Hardening
-- [ ] Complete `docs/SECURITY.md` checklist and audit headers, CORS, CSRF, rate limits, quotas, log redaction, and worker isolation
-- [ ] Verify dependency vulnerability and licence inventory checks in CI (`pip-licenses`, `license-checker-rseidelsohn`)
-- [ ] Implement full Playwright E2E test suite (upload -> convert/compress -> poll -> comparison slider -> download -> verify real downloaded file -> verified deletion)
-- [ ] Re-verify cleanup sweeper and cross-session authorization isolation
+- [x] Complete `docs/SECURITY.md` checklist and audit headers, CORS, CSRF, rate limits, quotas, log redaction, and worker isolation
+- [x] Verify dependency vulnerability and licence inventory checks in CI (`pip-licenses`, `license-checker-rseidelsohn`)
+- [x] Implement full Playwright E2E test suite (upload -> convert/compress -> poll -> comparison slider -> download -> verify real downloaded file -> verified deletion)
+- [x] Re-verify cleanup sweeper and cross-session authorization isolation
 
 ## Phase 12 — Deployment Preparation (No Public Deploy Without Approval)
 - [ ] Prepare `docker-compose.prod.yml` / reverse proxy (`Caddy` or `Nginx`) TLS config
