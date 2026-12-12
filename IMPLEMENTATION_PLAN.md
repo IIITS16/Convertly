@@ -105,7 +105,7 @@ FileForge follows a **modular monolith** architecture with an API service and an
 
 ### Infrastructure Containers
 - `postgres:17.12-alpine3.24`
-- `redis:8.6.10-alpine` *(see [DECISIONS.md](./DECISIONS.md) ADR-009 & [docs/LICENCES.md](./docs/LICENCES.md) regarding Redis 8 tri-license vs Valkey `9.2.2-alpine3.25` BSD-3-Clause)*
+- `valkey/valkey:9.2.2-alpine3.25` (`BSD-3-Clause` Redis-compatible broker per [DECISIONS.md](./DECISIONS.md) ADR-009)
 - `chrislusf/seaweedfs:4.57`
 
 ---

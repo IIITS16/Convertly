@@ -20,13 +20,13 @@ Status legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending | `[~]` Deferred P
 - [x] Initialize clean Git repository and commit Phase 0 milestone (`chore: initialize project and engineering docs`)
 
 ## Phase 1 — Docker Infrastructure & Network Isolation
-- [ ] Start Docker Desktop Linux engine on local workstation
-- [ ] Author `backend/Dockerfile`, `workers/Dockerfile` (non-root, sanitized), `workers/entrypoint.sh`, and `frontend/Dockerfile`
-- [ ] Author `docker-compose.yml` with PostgreSQL `17.12-alpine3.24`, Redis `8.6.10-alpine` (or Valkey if approved), SeaweedFS `4.57`, FastAPI API, Celery worker, Celery beat/sweeper, and Next.js frontend
-- [ ] Configure two Docker networks: `app_ingress` and `internal_backend` (`internal: true`)
-- [ ] Configure health checks, memory limits (`mem_limit`), persistent dev volumes, and no public Postgres/Redis ports
-- [ ] Document local SeaweedFS setup, S3 bucket provisioning, health check, and inspection in `docs/OPERATIONS.md`
-- [ ] Verify `docker compose config`, `docker compose up --build -d`, all services healthy, frontend->API connectivity, and zero internet egress from worker container
+- [x] Start Docker Desktop Linux engine on local workstation
+- [x] Author `backend/Dockerfile`, `workers/Dockerfile` (non-root, sanitized), `workers/entrypoint.sh`, and `frontend/Dockerfile`
+- [x] Author `docker-compose.yml` with PostgreSQL `17.12-alpine3.24`, Valkey `valkey/valkey:9.2.2-alpine3.25` (`BSD-3-Clause`), SeaweedFS `4.57`, FastAPI API, Celery worker, Celery beat/sweeper, and Next.js frontend
+- [x] Configure two Docker networks: `app_ingress` and `internal_backend` (`internal: true`)
+- [x] Configure health checks, memory limits (`mem_limit`), persistent dev volumes, and no public Postgres/Valkey/SeaweedFS ports
+- [x] Document local SeaweedFS setup, S3 bucket provisioning, health check, and inspection in `docs/OPERATIONS.md`
+- [x] Verify `docker compose config`, `docker compose up --build -d`, all services healthy, frontend->API connectivity, and zero internet egress from worker container
 
 ## Phase 2 — Backend Foundation & Registry Skeleton
 - [ ] Implement `backend/app/core/config.py` (Pydantic Settings, separate upload/pixel/page limits, retention settings)

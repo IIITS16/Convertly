@@ -64,11 +64,11 @@ This log records all major architectural, security, dependency, and scope decisi
 - **Decision:** Pin `next@16.5.1`, `react@19.3.1`, `react-dom@19.3.1`, `tailwindcss@4.3.5`, `typescript@5.9.3` (`<6.0.0`), and `eslint@9.39.5` (`<10.0.0`), locked via `frontend/package-lock.json`.
 - **Consequences:** Zero peer-dependency conflicts under `npm ci` in Node 24 and CI.
 
-## ADR-009: Redis 8 Licensing Flag & Valkey Alternative
-- **Status:** Proposed for Phase 1 Review
-- **Context:** `MASTER_PLAN.md` specifies Redis (`redis:8.6.10-alpine`). However, Redis 8 is tri-licensed under `RSALv2 / SSPLv1 / AGPLv3`, whereas `valkey:9.2.2-alpine3.25` is `BSD-3-Clause` and wire-compatible with Celery and `redis-py`.
-- **Decision:** Keep Redis `8.6.10-alpine` in the Phase 0 baseline plan to stay faithful to the spec, and explicitly flag `valkey:9.2.2-alpine3.25` in `docs/LICENCES.md` and Phase 0 review so the project owner can choose whether to switch before Phase 1 Docker Compose or before commercial hosting.
-- **Consequences:** Transparent compliance tracking with zero code lock-in.
+## ADR-009: Valkey (`BSD-3-Clause`) Selected Over Redis 8 for Queue Broker
+- **Status:** Accepted (User-approved Phase 0 review decision, 12 December 2026)
+- **Context:** `MASTER_PLAN.md` lists Redis for the Celery broker/cache, while Section 24.10 prioritizes permissively licensed components. Redis 8 is tri-licensed (`RSALv2 / SSPLv1 / AGPLv3`), whereas `valkey/valkey:9.2.2-alpine3.25` is `BSD-3-Clause` and wire-compatible with Celery and `redis-py`.
+- **Decision:** Run **`valkey/valkey:9.2.2-alpine3.25`** (`BSD-3-Clause`) as the `valkey` service container in Docker Compose while continuing to use the `redis==8.2.0` Python client (`MIT`) and Celery's Redis transport (`redis://valkey:6379/...`).
+- **Consequences:** Full protocol compatibility with Celery and `slowapi` rate limiting with an unambiguous permissive `BSD-3-Clause` server licence for commercial SaaS deployment.
 
 ## ADR-010: Polling First & Celery Late-Ack Idempotency
 - **Status:** Accepted (Section 24.8 & 24.9)

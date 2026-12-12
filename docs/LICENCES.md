@@ -13,7 +13,7 @@
 | --- | --- | --- | --- | --- |
 | PostgreSQL | `postgres:17.12-alpine3.24` | PostgreSQL License (permissive) | Retain copyright notice if redistributing | Permissive; compatible |
 | SeaweedFS | `chrislusf/seaweedfs:4.57` | `Apache-2.0` | Notice/attribution if redistributing | Permissive; compatible |
-| Redis | `redis:8.6.10-alpine` | Tri-licensed: `RSALv2` / `SSPLv1` / `AGPLv3` | Source-available / network copyleft terms apply depending on elected licence; **cannot** be treated as permissive BSD | **Flagged for Phase 1 / Pre-Monetization Review** — drop-in `BSD-3-Clause` alternative: `valkey:9.2.2-alpine3.25` |
+| Valkey (Redis-compatible broker) | `valkey/valkey:9.2.2-alpine3.25` | `BSD-3-Clause` | Chosen over Redis 8 (`RSALv2`/`SSPLv1`/`AGPLv3`) per ADR-009 | Permissive; compatible |
 | Python Runtime | `3.13.x` | `PSF-2.0` | Retain notice if redistributing | Permissive; compatible |
 | Node.js Runtime | `24.x` | `MIT` | Retain notice if redistributing | Permissive; compatible |
 

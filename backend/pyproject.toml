@@ -51,6 +51,14 @@ strict = true
 warn_unused_configs = true
 mypy_path = "."
 
+[[tool.mypy.overrides]]
+module = ["celery.*", "kombu.*", "boto3.*", "botocore.*", "slowapi.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["app.tasks.*", "app.api.*"]
+disallow_untyped_decorators = false
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
